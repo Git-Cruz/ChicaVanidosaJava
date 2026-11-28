@@ -1,75 +1,185 @@
 
 package com.mycompany.chicavanidosajava.repositorio;
 
+import com.mycompany.chicavanidosajava.conexion.ConexionBD;
 import com.mycompany.chicavanidosajava.modelo.Cliente;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
-/**
- * Repositorio para administrar los clientes
- * de la tienda Chica Vanidosa.
- * Permite realizar las operaciones CRUD.
- */
 public class ClienteRepositorio {
 
-    private ArrayList<Cliente> clientes = new ArrayList<>();
-
-    // CREATE: guardar un cliente nuevo
+    // CREATE: guardar un cliente
     public boolean guardar(Cliente cliente) {
 
-        // Verificar que el ID no esté repetido
-        if (buscar(cliente.getId()) != null) {
+        String sql = "INSERT INTO clientes "
+                + "(id, nombre, apellido, telefono, correo, direccion) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
+
+        try (Connection conexion = ConexionBD.conectar()) {
+
+            if (conexion == null) {
+                return false;
+            }
+
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sql)) {
+
+                ps.setInt(1, cliente.getId());
+                ps.setString(2, cliente.getNombre());
+                ps.setString(3, cliente.getApellido());
+                ps.setString(4, cliente.getTelefono());
+                ps.setString(5, cliente.getCorreo());
+                ps.setString(6, cliente.getDireccion());
+
+                return ps.executeUpdate() > 0;
+            }
+
+        } catch (SQLException e) {
+            System.out.println(
+                    "Error al guardar cliente: " + e.getMessage());
             return false;
         }
-
-        clientes.add(cliente);
-        return true;
     }
 
-    // READ: buscar un cliente por su ID
+    // READ: buscar un cliente por ID
     public Cliente buscar(int id) {
 
-        for (Cliente cliente : clientes) {
-            if (cliente.getId() == id) {
-                return cliente;
+        String sql = "SELECT * FROM clientes WHERE id = ?";
+
+        try (Connection conexion = ConexionBD.conectar()) {
+
+            if (conexion == null) {
+                return null;
             }
+
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sql)) {
+
+                ps.setInt(1, id);
+
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    if (rs.next()) {
+                        return new Cliente(
+                                rs.getInt("id"),
+                                rs.getString("nombre"),
+                                rs.getString("apellido"),
+                                rs.getString("telefono"),
+                                rs.getString("correo"),
+                                rs.getString("direccion")
+                        );
+                    }
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println(
+                    "Error al buscar cliente: " + e.getMessage());
         }
 
         return null;
     }
 
-    // READ: mostrar todos los clientes
+    // READ: listar todos los clientes
     public ArrayList<Cliente> listar() {
-        return new ArrayList<>(clientes);
-    }
 
-    // UPDATE: actualizar los datos de un cliente
-    public boolean actualizar(Cliente clienteActualizado) {
+        ArrayList<Cliente> clientes = new ArrayList<>();
 
-        Cliente cliente = buscar(clienteActualizado.getId());
+        String sql = "SELECT * FROM clientes ORDER BY id";
 
-        if (cliente == null) {
-            return false;
+        try (Connection conexion = ConexionBD.conectar()) {
+
+            if (conexion == null) {
+                return clientes;
+            }
+
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sql);
+                 ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+
+                    Cliente cliente = new Cliente(
+                            rs.getInt("id"),
+                            rs.getString("nombre"),
+                            rs.getString("apellido"),
+                            rs.getString("telefono"),
+                            rs.getString("correo"),
+                            rs.getString("direccion")
+                    );
+
+                    clientes.add(cliente);
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println(
+                    "Error al listar clientes: " + e.getMessage());
         }
 
-        cliente.setNombre(clienteActualizado.getNombre());
-        cliente.setApellido(clienteActualizado.getApellido());
-        cliente.setTelefono(clienteActualizado.getTelefono());
-        cliente.setCorreo(clienteActualizado.getCorreo());
-        cliente.setDireccion(clienteActualizado.getDireccion());
-
-        return true;
+        return clientes;
     }
 
-    // DELETE: eliminar un cliente por su ID
+    // UPDATE: actualizar un cliente
+    public boolean actualizar(Cliente cliente) {
+
+        String sql = "UPDATE clientes SET "
+                + "nombre = ?, apellido = ?, telefono = ?, "
+                + "correo = ?, direccion = ? WHERE id = ?";
+
+        try (Connection conexion = ConexionBD.conectar()) {
+
+            if (conexion == null) {
+                return false;
+            }
+
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sql)) {
+
+                ps.setString(1, cliente.getNombre());
+                ps.setString(2, cliente.getApellido());
+                ps.setString(3, cliente.getTelefono());
+                ps.setString(4, cliente.getCorreo());
+                ps.setString(5, cliente.getDireccion());
+                ps.setInt(6, cliente.getId());
+
+                return ps.executeUpdate() > 0;
+            }
+
+        } catch (SQLException e) {
+            System.out.println(
+                    "Error al actualizar cliente: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // DELETE: eliminar un cliente
     public boolean eliminar(int id) {
 
-        Cliente cliente = buscar(id);
+        String sql = "DELETE FROM clientes WHERE id = ?";
 
-        if (cliente == null) {
+        try (Connection conexion = ConexionBD.conectar()) {
+
+            if (conexion == null) {
+                return false;
+            }
+
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sql)) {
+
+                ps.setInt(1, id);
+
+                return ps.executeUpdate() > 0;
+            }
+
+        } catch (SQLException e) {
+            System.out.println(
+                    "Error al eliminar cliente: " + e.getMessage());
             return false;
         }
-
-        clientes.remove(cliente);
-        return true;
     }
 }

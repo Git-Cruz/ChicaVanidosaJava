@@ -1,16 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
 
 package com.mycompany.chicavanidosajava;
 
-/**
- *
- * @author Usuario
- */
+import com.mycompany.chicavanidosajava.vista.MenuPrincipal;
+
 public class ChicaVanidosaJava {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        MenuPrincipal.main(args);
     }
 }
