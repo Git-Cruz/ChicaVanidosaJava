@@ -4,6 +4,7 @@
  */
 package com.mycompany.chicavanidosajava.vista;
 
+import com.mycompany.chicavanidosajava.modelo.Carrito;
 /**
  *
  * @author Usuario
@@ -17,6 +18,9 @@ public class MenuClienteVista extends javax.swing.JFrame {
      */
    
 private com.mycompany.chicavanidosajava.modelo.Usuario usuarioActual;
+
+private Carrito carrito = new Carrito();
+
 
 public MenuClienteVista() {
     initComponents();
@@ -34,6 +38,16 @@ public MenuClienteVista(
             "¡Bienvenido, " + usuario.getUsuario() + "!"
     );
 }
+
+public MenuClienteVista(
+        com.mycompany.chicavanidosajava.modelo.Usuario usuario,
+        Carrito carrito) {
+
+    this(usuario);
+
+    this.carrito = carrito;
+}
+
 
 
     /**
@@ -66,6 +80,7 @@ public MenuClienteVista(
         btnCatalogo.addActionListener(this::btnCatalogoActionPerformed);
 
         btnCarrito.setText("Mi carrito");
+        btnCarrito.addActionListener(this::btnCarritoActionPerformed);
 
         btnPerfil.setText("Mi perfil");
         btnPerfil.addActionListener(this::btnPerfilActionPerformed);
@@ -133,19 +148,64 @@ public MenuClienteVista(
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCatalogoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCatalogoActionPerformed
-        // TODO add your handling code here:
+     
+if (usuarioActual == null) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this, "Debe iniciar sesión primero");
+    return;
+}
+
+CatalogoClienteVista catalogo =
+        new CatalogoClienteVista(usuarioActual,carrito);    
+
+catalogo.setLocationRelativeTo(null);
+catalogo.setVisible(true);
+
+dispose();
+   // TODO add your handling code here:
     }//GEN-LAST:event_btnCatalogoActionPerformed
 
     private void btnPerfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPerfilActionPerformed
-        // TODO add your handling code here:
+     if (usuarioActual == null
+        || usuarioActual.getClienteId() == null) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this, "Debe iniciar sesion primero");
+
+    return;
+}
+
+PerfilClienteVista perfil =
+        new PerfilClienteVista(usuarioActual, this);
+
+perfil.setVisible(true);
+
+this.setVisible(false);   // TODO add your handling code here:
     }//GEN-LAST:event_btnPerfilActionPerformed
 
     private void btnPedidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPedidosActionPerformed
-        // TODO add your handling code here:
+       if (usuarioActual == null
+            || usuarioActual.getClienteId() == null) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Debe iniciar sesion primero");
+
+        return;
+    }
+
+    PedidosClienteVista pedidos =
+            new PedidosClienteVista(usuarioActual, this);
+
+    pedidos.setLocationRelativeTo(null);
+    pedidos.setVisible(true);
+
+    this.setVisible(false);    // TODO add your handling code here:
     }//GEN-LAST:event_btnPedidosActionPerformed
 
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
-    
+
+carrito.vaciarCarrito();        
 usuarioActual = null;
 
 LoginVista login = new LoginVista();
@@ -156,6 +216,26 @@ login.setVisible(true);
 dispose();
     // TODO add your handling code here:
     }//GEN-LAST:event_btnCerrarSesionActionPerformed
+
+    private void btnCarritoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCarritoActionPerformed
+     
+if (usuarioActual == null) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this, "Debe iniciar sesion primero");
+
+    return;
+}
+
+CarritoClienteVista vistaCarrito =
+        new CarritoClienteVista(usuarioActual, carrito);
+
+vistaCarrito.setLocationRelativeTo(null);
+vistaCarrito.setVisible(true);
+
+dispose();
+   // TODO add your handling code here:
+    }//GEN-LAST:event_btnCarritoActionPerformed
 
     /**
      * @param args the command line arguments

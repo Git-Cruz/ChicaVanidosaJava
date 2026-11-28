@@ -4,20 +4,79 @@
  */
 package com.mycompany.chicavanidosajava.vista;
 
+
+import com.mycompany.chicavanidosajava.controlador.ProductoControlador;
+import com.mycompany.chicavanidosajava.modelo.Producto;
+import com.mycompany.chicavanidosajava.modelo.Usuario;
+import com.mycompany.chicavanidosajava.modelo.Carrito;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.Locale;
+import java.text.NumberFormat;
+
 /**
  *
  * @author Usuario
  */
 public class CatalogoClienteVista extends javax.swing.JFrame {
     
+    private final ProductoControlador controlador =
+        new ProductoControlador(); private Usuario usuarioActual;
+        private Carrito carrito = new Carrito();
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CatalogoClienteVista.class.getName());
 
     /**
      * Creates new form CatalogoClienteVista
      */
-    public CatalogoClienteVista() {
-        initComponents();
-    }
+  
+
+public CatalogoClienteVista() {
+    initComponents();
+
+    setLocationRelativeTo(null);
+    setTitle("Chica Vanidosa - Catálogo");
+
+    panelProductos.setLayout(
+            new GridLayout(0, 3, 15, 15));
+
+    panelProductos.setBackground(
+            new Color(245, 245, 245));
+
+    panelProductos.setBorder(
+            BorderFactory.createEmptyBorder(15, 15, 15, 15));
+
+    scrollProductos.setHorizontalScrollBarPolicy(
+            JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
+    scrollProductos.getVerticalScrollBar().setUnitIncrement(16);
+
+    cargarProductos("");
+}
+
+public CatalogoClienteVista(Usuario usuario) {
+
+    this();
+
+    this.usuarioActual = usuario;
+
+    setTitle("Chica Vanidosa - Catálogo | "
+            + usuario.getUsuario());
+}
+
+
+public CatalogoClienteVista(Usuario usuario, Carrito carrito) {
+
+    this(usuario);
+
+    this.carrito = carrito;
+
+    btnCarrito.setText(
+            "CARRITO (" + carrito.calcularCantidadTotal() + ")");
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -34,7 +93,10 @@ public class CatalogoClienteVista extends javax.swing.JFrame {
         txtBuscar = new javax.swing.JTextField();
         btnBuscar = new javax.swing.JButton();
         btnVerTodos = new javax.swing.JButton();
-        scrollPane1 = new java.awt.ScrollPane();
+        scrollProductos = new javax.swing.JScrollPane();
+        panelProductos = new javax.swing.JPanel();
+        btnVolver = new javax.swing.JButton();
+        btnCarrito = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -49,10 +111,33 @@ public class CatalogoClienteVista extends javax.swing.JFrame {
 
         btnVerTodos.setText("Ver todos");
 
+        javax.swing.GroupLayout panelProductosLayout = new javax.swing.GroupLayout(panelProductos);
+        panelProductos.setLayout(panelProductosLayout);
+        panelProductosLayout.setHorizontalGroup(
+            panelProductosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 835, Short.MAX_VALUE)
+        );
+        panelProductosLayout.setVerticalGroup(
+            panelProductosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 429, Short.MAX_VALUE)
+        );
+
+        scrollProductos.setViewportView(panelProductos);
+
+        btnVolver.setText("VOLVER");
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
+
+        btnCarrito.setText("CARRITO");
+        btnCarrito.addActionListener(this::btnCarritoActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(scrollProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 837, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(38, 38, 38))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -63,17 +148,20 @@ public class CatalogoClienteVista extends javax.swing.JFrame {
                         .addComponent(lblSubtitulo))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(27, 27, 27)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(scrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 874, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblBuscar)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 668, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnBuscar)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnVerTodos)))))
+                        .addComponent(lblBuscar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 668, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnBuscar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnVerTodos)))
                 .addContainerGap(11, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 334, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(42, 42, 42)
+                .addComponent(btnCarrito, javax.swing.GroupLayout.PREFERRED_SIZE, 333, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(121, 121, 121))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -88,9 +176,13 @@ public class CatalogoClienteVista extends javax.swing.JFrame {
                     .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnBuscar)
                     .addComponent(btnVerTodos))
-                .addGap(25, 25, 25)
-                .addComponent(scrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 464, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(36, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(scrollProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 417, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnVolver, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
+                    .addComponent(btnCarrito, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(30, 30, 30))
         );
 
         pack();
@@ -100,9 +192,238 @@ public class CatalogoClienteVista extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnBuscarActionPerformed
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+      
+if (usuarioActual == null) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this, "No hay una sesión activa");
+
+    LoginVista login = new LoginVista();
+    login.setLocationRelativeTo(null);
+    login.setVisible(true);
+
+} else {
+
+    MenuClienteVista menu =
+        new MenuClienteVista(usuarioActual, carrito);
+
+    menu.setLocationRelativeTo(null);
+    menu.setVisible(true);
+}
+
+dispose();
+  // TODO add your handling code here:
+    }//GEN-LAST:event_btnVolverActionPerformed
+
+    private void btnCarritoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCarritoActionPerformed
+     
+if (usuarioActual == null) {
+
+    JOptionPane.showMessageDialog(
+            this, "Debe iniciar sesion primero");
+
+    return;
+}
+
+CarritoClienteVista vistaCarrito =
+        new CarritoClienteVista(usuarioActual, carrito);
+
+vistaCarrito.setLocationRelativeTo(null);
+vistaCarrito.setVisible(true);
+
+dispose();
+   // TODO add your handling code here:
+    }//GEN-LAST:event_btnCarritoActionPerformed
+
     /**
      * @param args the command line arguments
      */
+    
+    
+private void cargarProductos(String filtro) {
+
+    panelProductos.removeAll();
+
+    ArrayList<Producto> productos =
+            controlador.listarProductos();
+
+    String busqueda = filtro.trim().toLowerCase(Locale.ROOT);
+
+    int cantidad = 0;
+
+    for (Producto producto : productos) {
+
+        if (producto.getNombre().toLowerCase(Locale.ROOT)
+                .contains(busqueda)
+                || producto.getReferencia().toLowerCase(Locale.ROOT)
+                .contains(busqueda)) {
+
+            panelProductos.add(crearTarjeta(producto));
+            cantidad++;
+        }
+    }
+
+    if (cantidad == 0) {
+
+        JLabel mensaje = new JLabel(
+                "No se encontraron productos");
+
+        mensaje.setHorizontalAlignment(SwingConstants.CENTER);
+
+        panelProductos.add(mensaje);
+    }
+
+    panelProductos.revalidate();
+    panelProductos.repaint();
+}
+
+
+private JPanel crearTarjeta(Producto producto) {
+
+    JPanel tarjeta = new JPanel();
+
+    tarjeta.setLayout(new BoxLayout(tarjeta, BoxLayout.Y_AXIS));
+    tarjeta.setBackground(Color.WHITE);
+    tarjeta.setPreferredSize(new Dimension(240, 340));
+
+    tarjeta.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(new Color(220, 220, 220)),
+            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+    ));
+
+    // Fotografía
+    JLabel imagen = new JLabel("Sin imagen");
+
+    imagen.setHorizontalAlignment(SwingConstants.CENTER);
+    imagen.setAlignmentX(Component.CENTER_ALIGNMENT);
+    imagen.setPreferredSize(new Dimension(200, 170));
+    imagen.setMaximumSize(new Dimension(200, 170));
+
+    byte[] datos = producto.getImagen();
+
+    if (datos != null && datos.length > 0) {
+
+        ImageIcon original = new ImageIcon(datos);
+
+        if (original.getIconWidth() > 0
+                && original.getIconHeight() > 0) {
+
+            double escala = Math.min(
+                    200.0 / original.getIconWidth(),
+                    170.0 / original.getIconHeight());
+
+            int ancho = Math.max(1,
+                    (int) (original.getIconWidth() * escala));
+
+            int alto = Math.max(1,
+                    (int) (original.getIconHeight() * escala));
+
+            Image foto = original.getImage().getScaledInstance(
+                    ancho, alto, Image.SCALE_SMOOTH);
+
+            imagen.setIcon(new ImageIcon(foto));
+            imagen.setText("");
+        }
+    }
+
+    // Nombre
+    JLabel nombre = new JLabel(producto.getNombre());
+    nombre.setFont(new Font("Arial", Font.BOLD, 17));
+    nombre.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+    // Referencia
+    JLabel referencia = new JLabel(
+            "Ref: " + producto.getReferencia());
+
+    referencia.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+    // Precio en pesos colombianos
+    NumberFormat formato = NumberFormat.getCurrencyInstance(
+            Locale.forLanguageTag("es-CO"));
+
+    formato.setMaximumFractionDigits(0);
+
+    JLabel precio = new JLabel(
+            formato.format(producto.getPrecio()));
+
+    precio.setFont(new Font("Arial", Font.BOLD, 20));
+    precio.setForeground(new Color(190, 24, 93));
+    precio.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+    // Talla y color
+    JLabel detalles = new JLabel(
+            "Talla: " + producto.getTalla()
+            + " | Color: " + producto.getColor());
+
+    detalles.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+    // Stock
+    JLabel stock = new JLabel(
+            producto.getStock() > 0
+            ? "Disponibles: " + producto.getStock()
+            : "Agotado");
+
+    stock.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+    // Botón de compra
+    JButton agregar = new JButton("AGREGAR AL CARRITO");
+
+    agregar.setBackground(new Color(190, 24, 93));
+    agregar.setForeground(Color.WHITE);
+    agregar.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+    // Se habilitará cuando implementemos el carrito
+    
+agregar.setEnabled(producto.getStock() > 0);
+
+agregar.addActionListener(e -> {
+
+    if (usuarioActual == null) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Debe iniciar sesion primero");
+
+        return;
+    }
+
+    boolean agregado = carrito.agregarProducto(producto);
+
+    if (agregado) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Producto agregado correctamente al carrito");
+
+        btnCarrito.setText(
+                "CARRITO (" + carrito.calcularCantidadTotal() + ")");
+
+    } else {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "No hay mas unidades disponibles",
+                "Stock insuficiente",
+                JOptionPane.WARNING_MESSAGE);
+    }
+});
+
+
+    // Organizar los componentes
+    tarjeta.add(imagen);
+    tarjeta.add(Box.createVerticalStrut(8));
+    tarjeta.add(nombre);
+    tarjeta.add(referencia);
+    tarjeta.add(precio);
+    tarjeta.add(detalles);
+    tarjeta.add(stock);
+    tarjeta.add(Box.createVerticalStrut(10));
+    tarjeta.add(agregar);
+
+    return tarjeta;
+}
+
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -127,11 +448,14 @@ public class CatalogoClienteVista extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnCarrito;
     private javax.swing.JButton btnVerTodos;
+    private javax.swing.JButton btnVolver;
     private javax.swing.JLabel lblBuscar;
     private javax.swing.JLabel lblSubtitulo;
     private javax.swing.JLabel lblTitulo;
-    private java.awt.ScrollPane scrollPane1;
+    private javax.swing.JPanel panelProductos;
+    private javax.swing.JScrollPane scrollProductos;
     private javax.swing.JTextField txtBuscar;
     // End of variables declaration//GEN-END:variables
 }

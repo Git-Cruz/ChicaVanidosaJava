@@ -101,6 +101,29 @@ public class UsuarioRepositorio {
 
         return null;
     }
+    
+    public boolean actualizarContrasena(
+        int idUsuario,
+        String hashActual,
+        String nuevoHash) throws SQLException {
+
+    String sql = "UPDATE usuarios "
+            + "SET contrasena_hash = ? "
+            + "WHERE id_usuario = ? "
+            + "AND contrasena_hash = ? "
+            + "AND activo = TRUE";
+
+    try (Connection conexion = obtenerConexion();
+         PreparedStatement ps =
+                 conexion.prepareStatement(sql)) {
+
+        ps.setString(1, nuevoHash);
+        ps.setInt(2, idUsuario);
+        ps.setString(3, hashActual);
+
+        return ps.executeUpdate() > 0;
+    }
+}
 
     // Comprobar si un nombre de usuario ya existe
     public boolean existeUsuario(String nombreUsuario)

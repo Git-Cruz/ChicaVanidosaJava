@@ -8,6 +8,7 @@ import com.mycompany.chicavanidosajava.repositorio.RegistroRepositorio;
 import com.mycompany.chicavanidosajava.util.SeguridadContrasena;
 
 import java.sql.SQLException;
+import java.util.Arrays;
 
 public class UsuarioControlador {
 
@@ -173,4 +174,75 @@ public class UsuarioControlador {
                 && "CLIENTE".equals(usuario.getRol())
                 && usuario.getClienteId() != null;
     }
+    
+    public boolean cambiarContrasena(
+        Usuario usuarioActual,
+        char[] contrasenaActual,
+        char[] nuevaContrasena,
+        char[] confirmacion) throws SQLException {
+
+    if (!esCliente(usuarioActual)) {
+
+        throw new IllegalArgumentException(
+                "Debe iniciar sesion primero");
+    }
+
+    if (contrasenaActual == null
+            || contrasenaActual.length == 0) {
+
+        throw new IllegalArgumentException(
+                "Ingrese la contraseña actual");
+    }
+
+    if (nuevaContrasena == null
+            || nuevaContrasena.length < 8) {
+
+        throw new IllegalArgumentException(
+                "La nueva contraseña debe tener minimo 8 caracteres");
+    }
+
+    if (!Arrays.equals(
+            nuevaContrasena, confirmacion)) {
+
+        throw new IllegalArgumentException(
+                "Las contraseñas nuevas no coinciden");
+    }
+
+    Usuario usuarioBD = repositorio.buscarPorUsuario(
+            usuarioActual.getUsuario());
+
+    if (!esCliente(usuarioBD)
+            || usuarioBD.getIdUsuario()
+            != usuarioActual.getIdUsuario()) {
+
+        throw new IllegalArgumentException(
+                "El usuario no es valido");
+    }
+
+    String hashActual =
+            usuarioBD.getContrasenaHash();
+
+    if (!SeguridadContrasena.verificarContrasena(
+            contrasenaActual, hashActual)) {
+
+        throw new IllegalArgumentException(
+                "La contraseña actual es incorrecta");
+    }
+
+    if (Arrays.equals(
+            contrasenaActual, nuevaContrasena)) {
+
+        throw new IllegalArgumentException(
+                "La nueva contraseña debe ser diferente a la actual");
+    }
+
+    String nuevoHash =
+            SeguridadContrasena.generarHash(
+                    nuevaContrasena);
+
+    return repositorio.actualizarContrasena(
+            usuarioBD.getIdUsuario(),
+            hashActual,
+            nuevoHash);
+}
 }
