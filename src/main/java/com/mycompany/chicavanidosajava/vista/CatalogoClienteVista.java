@@ -15,7 +15,7 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.text.NumberFormat;
-
+import com.mycompany.chicavanidosajava.util.EstiloVisual;
 /**
  *
  * @author Usuario
@@ -32,18 +32,16 @@ public class CatalogoClienteVista extends javax.swing.JFrame {
      * Creates new form CatalogoClienteVista
      */
   
-
 public CatalogoClienteVista() {
     initComponents();
 
-    setLocationRelativeTo(null);
-    setTitle("Chica Vanidosa - Catálogo");
+    aplicarEstilo();
 
     panelProductos.setLayout(
-            new GridLayout(0, 3, 15, 15));
+            new GridLayout(0, 3, 18, 18));
 
     panelProductos.setBackground(
-            new Color(245, 245, 245));
+            new Color(242, 235, 248));
 
     panelProductos.setBorder(
             BorderFactory.createEmptyBorder(15, 15, 15, 15));
@@ -53,7 +51,19 @@ public CatalogoClienteVista() {
 
     scrollProductos.getVerticalScrollBar().setUnitIncrement(16);
 
+    btnVerTodos.addActionListener(e -> {
+        txtBuscar.setText("");
+        cargarProductos("");
+    });
+
+    txtBuscar.addActionListener(e -> {
+        cargarProductos(txtBuscar.getText());
+    });
+
     cargarProductos("");
+
+    pack();
+    setLocationRelativeTo(null);
 }
 
 public CatalogoClienteVista(Usuario usuario) {
@@ -76,7 +86,48 @@ public CatalogoClienteVista(Usuario usuario, Carrito carrito) {
     btnCarrito.setText(
             "CARRITO (" + carrito.calcularCantidadTotal() + ")");
 }
+private void aplicarEstilo() {
 
+    // CONFIGURACION DE LA VENTANA
+    EstiloVisual.ventana(this);
+    setTitle("Chica Vanidosa - Catálogo de productos");
+
+    // TITULOS
+    EstiloVisual.titulo(lblTitulo);
+    lblTitulo.setText("CHICA VANIDOSA");
+
+    EstiloVisual.texto(lblSubtitulo);
+    lblSubtitulo.setText("Encuentra tu estilo");
+    lblSubtitulo.setFont(
+            new Font("Segoe UI", Font.BOLD, 18));
+
+    lblSubtitulo.setForeground(
+            new Color(123, 79, 143));
+
+    // BUSCADOR
+    EstiloVisual.texto(lblBuscar);
+    lblBuscar.setText("Buscar producto:");
+
+    EstiloVisual.campo(txtBuscar);
+
+    // BOTONES
+    EstiloVisual.botonPrincipal(btnBuscar);
+    EstiloVisual.botonSecundario(btnVerTodos);
+    EstiloVisual.botonSecundario(btnVolver);
+    EstiloVisual.botonPrincipal(btnCarrito);
+
+    btnBuscar.setText("BUSCAR");
+    btnVerTodos.setText("VER TODOS");
+    btnVolver.setText("VOLVER AL MENÚ");
+
+    // CONTENEDOR DE PRODUCTOS
+    scrollProductos.setBorder(
+            BorderFactory.createLineBorder(
+                    new Color(213, 190, 226)));
+
+    scrollProductos.getViewport().setBackground(
+            new Color(242, 235, 248));
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -189,7 +240,8 @@ public CatalogoClienteVista(Usuario usuario, Carrito carrito) {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
-        // TODO add your handling code here:
+ cargarProductos(txtBuscar.getText());
+// TODO add your handling code here:
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
@@ -285,10 +337,10 @@ private JPanel crearTarjeta(Producto producto) {
 
     tarjeta.setLayout(new BoxLayout(tarjeta, BoxLayout.Y_AXIS));
     tarjeta.setBackground(Color.WHITE);
-    tarjeta.setPreferredSize(new Dimension(240, 340));
+    tarjeta.setPreferredSize(new Dimension(250, 360));
 
     tarjeta.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(220, 220, 220)),
+            BorderFactory.createLineBorder(new Color(213, 190, 226)),
             BorderFactory.createEmptyBorder(10, 10, 10, 10)
     ));
 
@@ -329,7 +381,8 @@ private JPanel crearTarjeta(Producto producto) {
 
     // Nombre
     JLabel nombre = new JLabel(producto.getNombre());
-    nombre.setFont(new Font("Arial", Font.BOLD, 17));
+   nombre.setFont(new Font("Segoe UI", Font.BOLD, 18));
+nombre.setForeground(new Color(95, 55, 120));
     nombre.setAlignmentX(Component.CENTER_ALIGNMENT);
 
     // Referencia
@@ -347,8 +400,8 @@ private JPanel crearTarjeta(Producto producto) {
     JLabel precio = new JLabel(
             formato.format(producto.getPrecio()));
 
-    precio.setFont(new Font("Arial", Font.BOLD, 20));
-    precio.setForeground(new Color(190, 24, 93));
+    precio.setFont(new Font("Segoe UI", Font.BOLD, 22));
+precio.setForeground(new Color(123, 79, 143));
     precio.setAlignmentX(Component.CENTER_ALIGNMENT);
 
     // Talla y color
@@ -365,13 +418,20 @@ private JPanel crearTarjeta(Producto producto) {
             : "Agotado");
 
     stock.setAlignmentX(Component.CENTER_ALIGNMENT);
+    stock.setFont(new Font("Segoe UI", Font.BOLD, 13));
+
+stock.setForeground(
+        producto.getStock() > 0
+        ? new Color(46, 125, 75)
+        : new Color(181, 69, 85));
 
     // Botón de compra
     JButton agregar = new JButton("AGREGAR AL CARRITO");
 
-    agregar.setBackground(new Color(190, 24, 93));
-    agregar.setForeground(Color.WHITE);
-    agregar.setAlignmentX(Component.CENTER_ALIGNMENT);
+   EstiloVisual.botonPrincipal(agregar);
+agregar.setAlignmentX(Component.CENTER_ALIGNMENT);
+agregar.setMaximumSize(new Dimension(220, 44));
+agregar.setPreferredSize(new Dimension(220, 44));
 
     // Se habilitará cuando implementemos el carrito
     

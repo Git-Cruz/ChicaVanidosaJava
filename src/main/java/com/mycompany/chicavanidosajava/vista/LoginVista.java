@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.chicavanidosajava.vista;
+import com.mycompany.chicavanidosajava.util.EstiloVisual;
 
 /**
  *
@@ -15,11 +16,74 @@ public class LoginVista extends javax.swing.JFrame {
     /**
      * Creates new form LoginVista
      */
-    public LoginVista() {
+   public LoginVista() {
     initComponents();
+    aplicarEstilo();
     setLocationRelativeTo(null);
+    java.net.URL rutaLogo =
+        getClass().getResource("/imagenes/logo.png");
+
+if (rutaLogo != null) {
+
+    javax.swing.ImageIcon icono =
+            new javax.swing.ImageIcon(rutaLogo);
+
+    int alto = 140;
+
+    int ancho = (int) (
+            (double) icono.getIconWidth()
+            / icono.getIconHeight() * alto);
+
+    java.awt.Image imagen =
+            icono.getImage().getScaledInstance(
+                    ancho,
+                    alto,
+                    java.awt.Image.SCALE_SMOOTH);
+
+    lblLogo.setIcon(
+            new javax.swing.ImageIcon(imagen));
+
+    lblLogo.setText("");
+
+    lblLogo.setHorizontalAlignment(
+            javax.swing.SwingConstants.CENTER);
+
+} else {
+    System.out.println("No se encontro el logo");
 }
 
+pack();
+setLocationRelativeTo(null);
+}
+private void aplicarEstilo() {
+
+    // Ventana
+    EstiloVisual.ventana(this);
+    setTitle("Chica Vanidosa - Inicio de sesion");
+
+    // Titulo
+    EstiloVisual.titulo(jLabel1);
+    jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+    // Etiquetas
+    EstiloVisual.texto(jLabel2);
+    EstiloVisual.texto(jLabel3);
+    EstiloVisual.texto(lblRegistro);
+    lblRegistro.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+    // Campos
+    EstiloVisual.campo(txtUsuario);
+    EstiloVisual.campo(txtContrasena);
+
+    // Botones
+    EstiloVisual.botonPrincipal(btnIniciarSesion);
+    EstiloVisual.botonSecundario(btnRegistrarse);
+
+    // Ajustar ventana
+    pack();
+    setLocationRelativeTo(null);
+    setResizable(false);
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -37,9 +101,11 @@ public class LoginVista extends javax.swing.JFrame {
         btnIniciarSesion = new javax.swing.JButton();
         lblRegistro = new javax.swing.JLabel();
         btnRegistrarse = new javax.swing.JButton();
+        lblLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("CHICA VANIDOSA");
 
         jLabel2.setText("Usuario");
@@ -53,55 +119,54 @@ public class LoginVista extends javax.swing.JFrame {
         btnIniciarSesion.setText("INICIAR SESIÓN");
         btnIniciarSesion.addActionListener(this::btnIniciarSesionActionPerformed);
 
+        lblRegistro.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblRegistro.setText("¿No tienes una cuenta todavia?");
 
         btnRegistrarse.setText("REGISTRATE");
         btnRegistrarse.addActionListener(this::btnRegistrarseActionPerformed);
+
+        lblLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(151, 151, 151)
-                        .addComponent(jLabel1))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(114, 114, 114)
-                        .addComponent(lblRegistro))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(26, 26, 26)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnRegistrarse, javax.swing.GroupLayout.PREFERRED_SIZE, 346, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jLabel2)
-                                .addComponent(txtUsuario)
-                                .addComponent(jLabel3)
-                                .addComponent(txtContrasena)
-                                .addComponent(btnIniciarSesion, javax.swing.GroupLayout.DEFAULT_SIZE, 346, Short.MAX_VALUE)))))
-                .addContainerGap(28, Short.MAX_VALUE))
+                .addGap(26, 26, 26)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel3)
+                    .addComponent(txtUsuario)
+                    .addComponent(txtContrasena)
+                    .addComponent(btnIniciarSesion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnRegistrarse, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblRegistro, javax.swing.GroupLayout.DEFAULT_SIZE, 590, Short.MAX_VALUE)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblLogo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(42, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(25, 25, 25)
+                .addContainerGap()
+                .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(11, 11, 11)
+                .addGap(8, 8, 8)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 39, Short.MAX_VALUE)
                 .addComponent(jLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtContrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnIniciarSesion)
                 .addGap(18, 18, 18)
+                .addComponent(txtContrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(39, 39, 39)
+                .addComponent(btnIniciarSesion)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblRegistro)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(18, 18, 18)
                 .addComponent(btnRegistrarse)
-                .addContainerGap(34, Short.MAX_VALUE))
+                .addGap(36, 36, 36))
         );
 
         pack();
@@ -180,8 +245,8 @@ try {
     // Acceso del administrador registrado en MySQL
     if (controlador.esAdministrador(usuario)) {
 
-        MenuPrincipalVista menu = new MenuPrincipalVista();
-
+        MenuPrincipalVista menu = new MenuPrincipalVista(usuario);
+        
         menu.setLocationRelativeTo(null);
         menu.setVisible(true);
 
@@ -265,6 +330,7 @@ dispose();
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblRegistro;
     private javax.swing.JPasswordField txtContrasena;
     private javax.swing.JTextField txtUsuario;

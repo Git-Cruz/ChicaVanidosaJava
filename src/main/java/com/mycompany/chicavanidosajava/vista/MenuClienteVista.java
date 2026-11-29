@@ -5,6 +5,11 @@
 package com.mycompany.chicavanidosajava.vista;
 
 import com.mycompany.chicavanidosajava.modelo.Carrito;
+import com.mycompany.chicavanidosajava.util.EstiloVisual;
+import javax.swing.ImageIcon;
+import javax.swing.SwingConstants;
+import java.awt.Image;
+import java.awt.Font;
 /**
  *
  * @author Usuario
@@ -24,7 +29,10 @@ private Carrito carrito = new Carrito();
 
 public MenuClienteVista() {
     initComponents();
+    aplicarEstilo();
+    pack();
     setLocationRelativeTo(null);
+    setResizable(false);
 }
 
 public MenuClienteVista(
@@ -47,7 +55,72 @@ public MenuClienteVista(
 
     this.carrito = carrito;
 }
+private void aplicarEstilo() {
 
+    setTitle("Chica Vanidosa - Menú del cliente");
+
+    EstiloVisual.ventana(this);
+    // LOGO DE CHICA VANIDOSA
+
+java.net.URL rutaLogo =
+        getClass().getResource("/imagenes/logo.png");
+
+if (rutaLogo != null) {
+
+    ImageIcon icono = new ImageIcon(rutaLogo);
+
+    Image imagen = icono.getImage()
+            .getScaledInstance(
+                    110, 110, Image.SCALE_SMOOTH);
+
+    lblLogo.setIcon(new ImageIcon(imagen));
+    lblLogo.setText("");
+}
+
+lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
+lblLogo.setVerticalAlignment(SwingConstants.CENTER);
+
+    // TITULO PRINCIPAL
+    EstiloVisual.titulo(lblTitulo);
+    lblTitulo.setText("CHICA VANIDOSA");
+    lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+
+    // ESLOGAN
+    EstiloVisual.texto(jLabel2);
+    jLabel2.setForeground(EstiloVisual.OSCURO);
+    jLabel2.setHorizontalAlignment(SwingConstants.CENTER);
+
+    // BIENVENIDA
+    EstiloVisual.texto(lblBienvenida);
+    lblBienvenida.setFont(
+            new Font("Segoe UI", Font.BOLD, 18));
+
+    lblBienvenida.setForeground(EstiloVisual.OSCURO);
+    lblBienvenida.setHorizontalAlignment(SwingConstants.CENTER);
+
+    // BOTONES PRINCIPALES
+    EstiloVisual.botonPrincipal(btnCatalogo);
+    EstiloVisual.botonPrincipal(btnCarrito);
+    EstiloVisual.botonPrincipal(btnPedidos);
+    EstiloVisual.botonPrincipal(btnPerfil);
+
+    btnCatalogo.setText("CATÁLOGO DE PRODUCTOS");
+    btnCarrito.setText("MI CARRITO");
+    btnPedidos.setText("MIS PEDIDOS");
+    btnPerfil.setText("MI PERFIL");
+
+    // TAMAÑO DEL TEXTO DE LOS BOTONES
+    Font fuenteMenu = new Font("Segoe UI", Font.BOLD, 18);
+
+    btnCatalogo.setFont(fuenteMenu);
+    btnCarrito.setFont(fuenteMenu);
+    btnPedidos.setFont(fuenteMenu);
+    btnPerfil.setFont(fuenteMenu);
+
+    // CERRAR SESION
+    EstiloVisual.botonSecundario(btnCerrarSesion);
+    btnCerrarSesion.setText("CERRAR SESIÓN");
+}
 
 
     /**
@@ -67,13 +140,17 @@ public MenuClienteVista(
         btnPerfil = new javax.swing.JButton();
         btnPedidos = new javax.swing.JButton();
         btnCerrarSesion = new javax.swing.JButton();
+        lblLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitulo.setText("Chica Vanidosa");
 
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("Tu estilo, tu personalidad");
 
+        lblBienvenida.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblBienvenida.setText("¡Bienvenido,Cliente!");
 
         btnCatalogo.setText("Catálogo de productos");
@@ -91,57 +168,56 @@ public MenuClienteVista(
         btnCerrarSesion.setText("Cerrar sesión");
         btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
 
+        lblLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(btnCerrarSesion, javax.swing.GroupLayout.PREFERRED_SIZE, 615, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(layout.createSequentialGroup()
-                            .addGap(428, 428, 428)
-                            .addComponent(lblTitulo))
-                        .addGroup(layout.createSequentialGroup()
-                            .addGap(402, 402, 402)
-                            .addComponent(jLabel2))
-                        .addGroup(layout.createSequentialGroup()
-                            .addGap(415, 415, 415)
-                            .addComponent(lblBienvenida))
-                        .addGroup(layout.createSequentialGroup()
-                            .addGap(161, 161, 161)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(btnCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 287, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(btnPedidos, javax.swing.GroupLayout.PREFERRED_SIZE, 287, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGap(41, 41, 41)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(btnPerfil, javax.swing.GroupLayout.PREFERRED_SIZE, 287, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(btnCarrito, javax.swing.GroupLayout.PREFERRED_SIZE, 283, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(239, Short.MAX_VALUE))
+                .addGap(161, 161, 161)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(btnCerrarSesion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(btnCatalogo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 287, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnPedidos, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 287, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(41, 41, 41)
+                                .addComponent(btnCarrito, javax.swing.GroupLayout.PREFERRED_SIZE, 283, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(4, 4, 4))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnPerfil, javax.swing.GroupLayout.PREFERRED_SIZE, 287, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addComponent(lblBienvenida, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblLogo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(160, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(23, 23, 23)
-                        .addComponent(lblTitulo)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jLabel2)
-                        .addGap(32, 32, 32)
-                        .addComponent(lblBienvenida))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(160, 160, 160)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(btnCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnCarrito, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
+                .addContainerGap()
+                .addComponent(lblLogo, javax.swing.GroupLayout.DEFAULT_SIZE, 123, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addComponent(lblTitulo)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel2)
+                .addGap(18, 18, 18)
+                .addComponent(lblBienvenida)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCarrito, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnPerfil, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnPedidos, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(33, 33, 33)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnCerrarSesion, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(91, 91, 91))
+                .addGap(34, 34, 34))
         );
 
         pack();
@@ -270,6 +346,7 @@ dispose();
     private javax.swing.JButton btnPerfil;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel lblBienvenida;
+    private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblTitulo;
     // End of variables declaration//GEN-END:variables
 }

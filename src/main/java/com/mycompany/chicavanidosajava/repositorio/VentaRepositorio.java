@@ -1,4 +1,3 @@
-
 package com.mycompany.chicavanidosajava.repositorio;
 
 import com.mycompany.chicavanidosajava.conexion.ConexionBD;
@@ -12,6 +11,8 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.time.LocalDate;
+import java.sql.Date;
 
 public class VentaRepositorio {
 
@@ -73,9 +74,8 @@ public class VentaRepositorio {
                 BigDecimal total = BigDecimal.ZERO;
 
                 // 1. Registrar la venta
-
-                try (PreparedStatement ps =
-                        conexion.prepareStatement(
+                try (PreparedStatement ps
+                        = conexion.prepareStatement(
                                 sqlVenta,
                                 Statement.RETURN_GENERATED_KEYS)) {
 
@@ -96,11 +96,10 @@ public class VentaRepositorio {
                 }
 
                 // 2. Procesar los productos del carrito
-
                 for (ItemCarrito item : carrito.getItems()) {
 
-                    String referencia =
-                            item.getProducto().getReferencia();
+                    String referencia
+                            = item.getProducto().getReferencia();
 
                     int cantidad = item.getCantidad();
 
@@ -113,9 +112,8 @@ public class VentaRepositorio {
                     int stock;
 
                     // Consultar precio y stock actual
-
-                    try (PreparedStatement ps =
-                            conexion.prepareStatement(sqlProducto)) {
+                    try (PreparedStatement ps
+                            = conexion.prepareStatement(sqlProducto)) {
 
                         ps.setString(1, referencia);
 
@@ -138,8 +136,8 @@ public class VentaRepositorio {
                                 + referencia);
                     }
 
-                    BigDecimal precioCarrito =
-                            BigDecimal.valueOf(
+                    BigDecimal precioCarrito
+                            = BigDecimal.valueOf(
                                     item.getProducto().getPrecio());
 
                     if (precio.compareTo(precioCarrito) != 0) {
@@ -156,9 +154,8 @@ public class VentaRepositorio {
                     total = total.add(subtotal);
 
                     // 3. Registrar detalle de la venta
-
-                    try (PreparedStatement ps =
-                            conexion.prepareStatement(sqlDetalle)) {
+                    try (PreparedStatement ps
+                            = conexion.prepareStatement(sqlDetalle)) {
 
                         ps.setInt(1, idVenta);
                         ps.setString(2, referencia);
@@ -170,9 +167,8 @@ public class VentaRepositorio {
                     }
 
                     // 4. Descontar stock
-
-                    try (PreparedStatement ps =
-                            conexion.prepareStatement(sqlStock)) {
+                    try (PreparedStatement ps
+                            = conexion.prepareStatement(sqlStock)) {
 
                         ps.setInt(1, cantidad);
                         ps.setString(2, referencia);
@@ -187,9 +183,8 @@ public class VentaRepositorio {
                 }
 
                 // 5. Actualizar total de la venta
-
-                try (PreparedStatement ps =
-                        conexion.prepareStatement(sqlTotal)) {
+                try (PreparedStatement ps
+                        = conexion.prepareStatement(sqlTotal)) {
 
                     ps.setBigDecimal(1, total);
                     ps.setInt(2, idVenta);
@@ -198,7 +193,6 @@ public class VentaRepositorio {
                 }
 
                 // 6. Confirmar toda la operacion
-
                 conexion.commit();
 
                 return idVenta;
@@ -215,53 +209,55 @@ public class VentaRepositorio {
             }
         }
     }
-    
+
     public ArrayList<Object[]> listarVentasPorCliente(
-        int clienteId) throws SQLException {
+            int clienteId) throws SQLException {
 
-    ArrayList<Object[]> ventas = new ArrayList<>();
+        ArrayList<Object[]> ventas = new ArrayList<>();
 
-    String sql = """
+        String sql = """
         SELECT id_venta, fecha, total, estado
         FROM ventas
         WHERE cliente_id = ?
         ORDER BY fecha DESC, id_venta DESC
         """;
 
-    try (Connection conexion = ConexionBD.conectar()) {
+        try (Connection conexion = ConexionBD.conectar()) {
 
-        if (conexion == null) {
-            throw new SQLException(
-                    "No se pudo conectar a MySQL");
-        }
+            if (conexion == null) {
+                throw new SQLException(
+                        "No se pudo conectar a MySQL");
+            }
 
-        try (PreparedStatement ps =
-                conexion.prepareStatement(sql)) {
+            try (PreparedStatement ps
+                    = conexion.prepareStatement(sql)) {
 
-            ps.setInt(1, clienteId);
+                ps.setInt(1, clienteId);
 
-            try (ResultSet rs = ps.executeQuery()) {
+                try (ResultSet rs = ps.executeQuery()) {
 
-                while (rs.next()) {
+                    while (rs.next()) {
 
-                    ventas.add(new Object[]{
-                        rs.getInt("id_venta"),
-                        rs.getTimestamp("fecha"),
-                        rs.getBigDecimal("total"),
-                        rs.getString("estado")
-                    });
+                        ventas.add(new Object[]{
+                            rs.getInt("id_venta"),
+                            rs.getTimestamp("fecha"),
+                            rs.getBigDecimal("total"),
+                            rs.getString("estado")
+                        });
+                    }
                 }
             }
         }
+
+        return ventas;
     }
 
-    return ventas;
-}public ArrayList<Object[]> listarDetallesVenta(
-        int idVenta, int clienteId) throws SQLException {
+    public ArrayList<Object[]> listarDetallesVenta(
+            int idVenta, int clienteId) throws SQLException {
 
-    ArrayList<Object[]> detalles = new ArrayList<>();
+        ArrayList<Object[]> detalles = new ArrayList<>();
 
-    String sql = """
+        String sql = """
         SELECT d.referencia_producto,
                d.cantidad,
                d.precio_unitario,
@@ -274,34 +270,220 @@ public class VentaRepositorio {
         ORDER BY d.id_detalle
         """;
 
-    try (Connection conexion = ConexionBD.conectar()) {
+        try (Connection conexion = ConexionBD.conectar()) {
 
-        if (conexion == null) {
-            throw new SQLException(
-                    "No se pudo conectar a MySQL");
-        }
+            if (conexion == null) {
+                throw new SQLException(
+                        "No se pudo conectar a MySQL");
+            }
 
-        try (PreparedStatement ps =
-                conexion.prepareStatement(sql)) {
+            try (PreparedStatement ps
+                    = conexion.prepareStatement(sql)) {
 
-            ps.setInt(1, idVenta);
-            ps.setInt(2, clienteId);
+                ps.setInt(1, idVenta);
+                ps.setInt(2, clienteId);
 
-            try (ResultSet rs = ps.executeQuery()) {
+                try (ResultSet rs = ps.executeQuery()) {
 
-                while (rs.next()) {
+                    while (rs.next()) {
 
-                    detalles.add(new Object[]{
-                        rs.getString("referencia_producto"),
-                        rs.getInt("cantidad"),
-                        rs.getBigDecimal("precio_unitario"),
-                        rs.getBigDecimal("subtotal")
-                    });
+                        detalles.add(new Object[]{
+                            rs.getString("referencia_producto"),
+                            rs.getInt("cantidad"),
+                            rs.getBigDecimal("precio_unitario"),
+                            rs.getBigDecimal("subtotal")
+                        });
+                    }
                 }
             }
         }
+
+        return detalles;
     }
 
-    return detalles;
-}
+    public Object[] obtenerResumenVentas(
+            LocalDate fechaInicio,
+            LocalDate fechaFin) throws SQLException {
+
+        String sql = """
+        SELECT
+            COALESCE(SUM(v.total), 0) AS ingresos,
+            COUNT(*) AS total_ventas,
+            COALESCE(SUM(
+                (SELECT COALESCE(SUM(d.cantidad), 0)
+                 FROM detalle_venta d
+                 WHERE d.id_venta = v.id_venta)
+            ), 0) AS total_productos,
+            COUNT(DISTINCT v.cliente_id) AS total_clientes
+        FROM ventas v
+        WHERE v.estado = 'CONFIRMADA'
+        """;
+
+        if (fechaInicio != null) {
+            sql += " AND v.fecha >= ?";
+        }
+
+        if (fechaFin != null) {
+            sql += " AND v.fecha < ?";
+        }
+
+        try (Connection conexion = ConexionBD.conectar()) {
+
+            if (conexion == null) {
+                throw new SQLException(
+                        "No se pudo conectar a MySQL");
+            }
+
+            try (PreparedStatement ps
+                    = conexion.prepareStatement(sql)) {
+
+                int parametro = 1;
+
+                if (fechaInicio != null) {
+                    ps.setDate(parametro++,
+                            Date.valueOf(fechaInicio));
+                }
+
+                if (fechaFin != null) {
+                    ps.setDate(parametro,
+                            Date.valueOf(fechaFin.plusDays(1)));
+                }
+
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    if (rs.next()) {
+
+                        return new Object[]{
+                            rs.getBigDecimal("ingresos"),
+                            rs.getLong("total_ventas"),
+                            rs.getLong("total_productos"),
+                            rs.getLong("total_clientes")
+                        };
+                    }
+                }
+            }
+        }
+
+        return new Object[]{
+            BigDecimal.ZERO, 0L, 0L, 0L
+        };
+    }
+
+    public ArrayList<Object[]> listarVentas(
+            LocalDate fechaInicio,
+            LocalDate fechaFin) throws SQLException {
+
+        ArrayList<Object[]> ventas = new ArrayList<>();
+
+        String sql = """
+        SELECT v.id_venta,
+               v.fecha,
+               CONCAT(c.nombre, ' ', c.apellido) AS cliente,
+               v.total,
+               v.estado
+        FROM ventas v
+        INNER JOIN clientes c
+            ON v.cliente_id = c.id
+        WHERE 1 = 1
+        """;
+
+        if (fechaInicio != null) {
+            sql += " AND v.fecha >= ?";
+        }
+
+        if (fechaFin != null) {
+            sql += " AND v.fecha < ?";
+        }
+
+        sql += " ORDER BY v.fecha DESC, v.id_venta DESC";
+
+        try (Connection conexion = ConexionBD.conectar()) {
+
+            if (conexion == null) {
+                throw new SQLException(
+                        "No se pudo conectar a MySQL");
+            }
+
+            try (PreparedStatement ps
+                    = conexion.prepareStatement(sql)) {
+
+                int parametro = 1;
+
+                if (fechaInicio != null) {
+                    ps.setDate(parametro++,
+                            Date.valueOf(fechaInicio));
+                }
+
+                if (fechaFin != null) {
+                    ps.setDate(parametro,
+                            Date.valueOf(fechaFin.plusDays(1)));
+                }
+
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    while (rs.next()) {
+
+                        ventas.add(new Object[]{
+                            rs.getInt("id_venta"),
+                            rs.getTimestamp("fecha"),
+                            rs.getString("cliente"),
+                            rs.getBigDecimal("total"),
+                            rs.getString("estado")
+                        });
+                    }
+                }
+            }
+        }
+
+        return ventas;
+    }
+
+    public ArrayList<Object[]> listarDetalleVentaAdmin(
+            int idVenta) throws SQLException {
+
+        if (idVenta <= 0) {
+            throw new SQLException("Venta invalida");
+        }
+
+        ArrayList<Object[]> detalles = new ArrayList<>();
+
+        String sql = """
+        SELECT referencia_producto,
+               cantidad,
+               precio_unitario,
+               subtotal
+        FROM detalle_venta
+        WHERE id_venta = ?
+        ORDER BY id_detalle
+        """;
+
+        try (Connection conexion = ConexionBD.conectar()) {
+
+            if (conexion == null) {
+                throw new SQLException(
+                        "No se pudo conectar a MySQL");
+            }
+
+            try (PreparedStatement ps
+                    = conexion.prepareStatement(sql)) {
+
+                ps.setInt(1, idVenta);
+
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    while (rs.next()) {
+
+                        detalles.add(new Object[]{
+                            rs.getString("referencia_producto"),
+                            rs.getInt("cantidad"),
+                            rs.getBigDecimal("precio_unitario"),
+                            rs.getBigDecimal("subtotal")
+                        });
+                    }
+                }
+            }
+        }
+
+        return detalles;
+    }
 }

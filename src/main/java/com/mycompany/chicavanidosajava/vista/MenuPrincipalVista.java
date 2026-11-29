@@ -3,22 +3,89 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.chicavanidosajava.vista;
+import com.mycompany.chicavanidosajava.modelo.Usuario;
+import com.mycompany.chicavanidosajava.util.EstiloVisual;
+import javax.swing.ImageIcon;
+import java.awt.Image;
 
 /**
  *
  * @author Usuario
  */
 public class MenuPrincipalVista extends javax.swing.JFrame {
+    private Usuario usuarioActual;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MenuPrincipalVista.class.getName());
 
     /**
      * Creates new form MenuPrincipalVista
      */
-    public MenuPrincipalVista() {
-        initComponents();
+  public MenuPrincipalVista() {
+    initComponents();
+    aplicarEstilo();
+    pack();
+    setLocationRelativeTo(null);
+    setResizable(false);
+    btnReportes.setEnabled(false);
+}
+
+public MenuPrincipalVista(Usuario usuario) {
+    this();
+    this.usuarioActual = usuario;
+
+    btnReportes.setEnabled(
+            usuario != null
+            && usuario.isActivo()
+            && "ADMIN".equals(usuario.getRol()));
+}
+private void aplicarEstilo() {
+
+    setTitle("Chica Vanidosa - Administración");
+
+    EstiloVisual.ventana(this);
+
+    // TITULO
+    EstiloVisual.titulo(jLabel1);
+
+    jLabel1.setText(
+        "<html><center>CHICA VANIDOSA<br>"
+        + "<span style='font-size:14px;'>"
+        + "Panel de administración"
+        + "</span></center></html>"
+    );
+
+    jLabel1.setHorizontalAlignment(
+            javax.swing.SwingConstants.CENTER);
+
+    // LOGO
+    java.net.URL rutaLogo =
+            getClass().getResource("/imagenes/logo.png");
+
+    if (rutaLogo != null) {
+
+        ImageIcon icono = new ImageIcon(rutaLogo);
+
+        Image imagen = icono.getImage()
+                .getScaledInstance(
+                        110, 110, Image.SCALE_SMOOTH);
+
+        jLabel2.setIcon(new ImageIcon(imagen));
+        jLabel2.setText("");
     }
 
+    jLabel2.setHorizontalAlignment(
+            javax.swing.SwingConstants.CENTER);
+
+    // BOTONES PRINCIPALES
+    EstiloVisual.botonPrincipal(btnProductos);
+    EstiloVisual.botonPrincipal(btnClientes);
+    EstiloVisual.botonPrincipal(btnReportes);
+
+    // BOTON SECUNDARIO
+    EstiloVisual.botonSecundario(btnCerrarSesion);
+
+    btnCerrarSesion.setText("CERRAR SESIÓN");
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -32,9 +99,12 @@ public class MenuPrincipalVista extends javax.swing.JFrame {
         btnProductos = new javax.swing.JButton();
         btnClientes = new javax.swing.JButton();
         btnCerrarSesion = new javax.swing.JButton();
+        btnReportes = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("CHICA VANIDOSA");
 
         btnProductos.setText("GESTIONAR PRODUCTOS");
@@ -46,35 +116,46 @@ public class MenuPrincipalVista extends javax.swing.JFrame {
         btnCerrarSesion.setText("CERRAR SESION");
         btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
 
+        btnReportes.setText("REPORTES DE VENTAS");
+        btnReportes.addActionListener(this::btnReportesActionPerformed);
+
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap(125, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 154, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(btnCerrarSesion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnProductos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnClientes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(111, 111, 111))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(144, 144, 144))))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnProductos, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+                            .addComponent(btnClientes, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnReportes, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnCerrarSesion, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(123, 123, 123))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(52, 52, 52)
-                .addComponent(jLabel1)
-                .addGap(27, 27, 27)
+                .addContainerGap(17, Short.MAX_VALUE)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(30, 30, 30)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(37, 37, 37)
                 .addComponent(btnProductos)
                 .addGap(18, 18, 18)
                 .addComponent(btnClientes)
                 .addGap(18, 18, 18)
+                .addComponent(btnReportes)
+                .addGap(18, 18, 18)
                 .addComponent(btnCerrarSesion)
-                .addContainerGap(100, Short.MAX_VALUE))
+                .addGap(23, 23, 23))
         );
 
         pack();
@@ -107,6 +188,26 @@ dispose();
     // TODO add your handling code here:
     }//GEN-LAST:event_btnClientesActionPerformed
 
+    private void btnReportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportesActionPerformed
+        if (usuarioActual == null
+        || !usuarioActual.isActivo()
+        || !"ADMIN".equals(usuarioActual.getRol())) {
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Debe iniciar sesion como administrador");
+
+    return;
+}
+
+ReporteVentasVista ventana =
+        new ReporteVentasVista(usuarioActual, this);
+
+ventana.setLocationRelativeTo(null);
+ventana.setVisible(true);
+this.setVisible(false);
+    }//GEN-LAST:event_btnReportesActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -136,6 +237,8 @@ dispose();
     private javax.swing.JButton btnCerrarSesion;
     private javax.swing.JButton btnClientes;
     private javax.swing.JButton btnProductos;
+    private javax.swing.JButton btnReportes;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     // End of variables declaration//GEN-END:variables
 }

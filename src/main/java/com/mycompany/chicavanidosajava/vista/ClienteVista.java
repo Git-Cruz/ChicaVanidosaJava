@@ -8,6 +8,7 @@ import com.mycompany.chicavanidosajava.controlador.ClienteControlador;
 import com.mycompany.chicavanidosajava.modelo.Cliente;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import com.mycompany.chicavanidosajava.util.EstiloVisual;
 
 /**
  *
@@ -23,8 +24,103 @@ private final ClienteControlador controlador = new ClienteControlador();
      * Creates new form ClienteVista
      */
     public ClienteVista() {
-        initComponents();
+    initComponents();
+    aplicarEstilo();
+    pack();
+    setLocationRelativeTo(null);
+}
+    private void aplicarEstilo() {
+
+    // CONFIGURACION DE LA VENTANA
+    EstiloVisual.ventana(this);
+    setTitle("Chica Vanidosa - Gestión de clientes");
+
+    // TITULOS
+    EstiloVisual.titulo(jLabel2);
+    jLabel2.setText("GESTIÓN DE CLIENTES");
+    jLabel2.setHorizontalAlignment(
+            javax.swing.SwingConstants.CENTER);
+
+    EstiloVisual.texto(jLabel1);
+    jLabel1.setForeground(EstiloVisual.OSCURO);
+    jLabel1.setFont(
+            new java.awt.Font("Segoe UI", 1, 16));
+
+    // ETIQUETAS
+    EstiloVisual.texto(jLabel3);
+    EstiloVisual.texto(jLabel4);
+    EstiloVisual.texto(jLabel5);
+    EstiloVisual.texto(jLabel6);
+    EstiloVisual.texto(jLabel7);
+    EstiloVisual.texto(jLabel8);
+
+    jLabel3.setText("Documento:");
+    jLabel4.setText("Nombre:");
+    jLabel5.setText("Apellido:");
+    jLabel6.setText("Teléfono:");
+    jLabel7.setText("Correo:");
+    jLabel8.setText("Dirección:");
+
+    // CAMPOS DE TEXTO
+    EstiloVisual.campo(txtId);
+    EstiloVisual.campo(txtNombre);
+    EstiloVisual.campo(txtApellido);
+    EstiloVisual.campo(txtTelefono);
+    EstiloVisual.campo(txtCorreo);
+    EstiloVisual.campo(txtDireccion);
+
+    // BOTONES PRINCIPALES
+    EstiloVisual.botonPrincipal(btnGuardar);
+    EstiloVisual.botonPrincipal(btnBuscar);
+    EstiloVisual.botonPrincipal(btnListar);
+    EstiloVisual.botonPrincipal(btnActualizar);
+
+    // BOTON ELIMINAR
+    EstiloVisual.botonPrincipal(btnEliminar);
+    btnEliminar.setBackground(
+            java.awt.Color.decode("#B54555"));
+
+    // BOTON VOLVER
+    EstiloVisual.botonSecundario(btnVolver);
+    btnVolver.setText("VOLVER AL MENÚ");
+
+    // TABLA DE CLIENTES
+    EstiloVisual.tabla(tblClientes);
+    tblClientes.getTableHeader().setDefaultRenderer(
+        new javax.swing.table.DefaultTableCellRenderer() {
+    @Override
+    public java.awt.Component getTableCellRendererComponent(
+            javax.swing.JTable table, Object value,
+            boolean isSelected, boolean hasFocus,
+            int row, int column) {
+
+        super.getTableCellRendererComponent(
+                table, value, isSelected,
+                hasFocus, row, column);
+
+        setBackground(EstiloVisual.PRINCIPAL);
+        setForeground(EstiloVisual.BLANCO);
+        setFont(EstiloVisual.FUENTE_BOTON);
+        setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        setOpaque(true);
+
+        return this;
     }
+});
+
+    jScrollPane1.getViewport().setBackground(
+            EstiloVisual.BLANCO);
+
+    jScrollPane1.setBorder(
+            javax.swing.BorderFactory.createLineBorder(
+                    EstiloVisual.BORDE));
+
+    // ELIMINAR FILAS VACIAS INICIALES
+    DefaultTableModel modelo =
+            (DefaultTableModel) tblClientes.getModel();
+
+    modelo.setRowCount(0);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -60,8 +156,10 @@ private final ClienteControlador controlador = new ClienteControlador();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("CHICA VANIDOSA");
 
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("GESTION DE CLIENTES");
 
         jLabel3.setText("ID");
@@ -116,35 +214,10 @@ private final ClienteControlador controlador = new ClienteControlador();
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addGap(29, 29, 29)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 660, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(286, 286, 286)
-                        .addComponent(jLabel2))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel1))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(29, 29, 29)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(txtId)
-                                    .addComponent(jLabel3)
-                                    .addComponent(txtApellido)
-                                    .addComponent(txtCorreo, javax.swing.GroupLayout.DEFAULT_SIZE, 286, Short.MAX_VALUE)
-                                    .addComponent(jLabel5)
-                                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(69, 69, 69)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jLabel4)
-                                    .addComponent(txtNombre)
-                                    .addComponent(txtTelefono)
-                                    .addComponent(txtDireccion, javax.swing.GroupLayout.DEFAULT_SIZE, 286, Short.MAX_VALUE)
-                                    .addComponent(jLabel6)
-                                    .addComponent(jLabel8)))
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 660, Short.MAX_VALUE)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(29, 29, 29)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -155,15 +228,34 @@ private final ClienteControlador controlador = new ClienteControlador();
                         .addGap(27, 27, 27)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(btnListar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnVolver, javax.swing.GroupLayout.DEFAULT_SIZE, 199, Short.MAX_VALUE))))
+                            .addComponent(btnVolver, javax.swing.GroupLayout.DEFAULT_SIZE, 199, Short.MAX_VALUE)))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createSequentialGroup()
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(txtId)
+                                .addComponent(jLabel3)
+                                .addComponent(txtApellido)
+                                .addComponent(txtCorreo, javax.swing.GroupLayout.DEFAULT_SIZE, 286, Short.MAX_VALUE)
+                                .addComponent(jLabel5)
+                                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGap(69, 69, 69)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jLabel4)
+                                .addComponent(txtNombre)
+                                .addComponent(txtTelefono)
+                                .addComponent(txtDireccion, javax.swing.GroupLayout.DEFAULT_SIZE, 286, Short.MAX_VALUE)
+                                .addComponent(jLabel6)
+                                .addComponent(jLabel8)))))
                 .addContainerGap(46, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(12, 12, 12)
                 .addComponent(jLabel1)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -201,7 +293,7 @@ private final ClienteControlador controlador = new ClienteControlador();
                     .addComponent(btnVolver))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(221, Short.MAX_VALUE))
+                .addContainerGap(78, Short.MAX_VALUE))
         );
 
         pack();
