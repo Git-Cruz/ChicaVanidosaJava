@@ -8,7 +8,13 @@ import com.mycompany.chicavanidosajava.modelo.Cliente;
 import com.mycompany.chicavanidosajava.modelo.Usuario;
 import com.mycompany.chicavanidosajava.controlador.ClienteControlador;
 import javax.swing.JOptionPane;
-
+import com.mycompany.chicavanidosajava.util.EstiloVisual;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Image;
+import javax.swing.ImageIcon;
+import javax.swing.SwingConstants;
+import javax.swing.BorderFactory;
 /**
  *
  * @author Usuario
@@ -29,9 +35,13 @@ private final ClienteControlador controlador =
      */
   public PerfilClienteVista() {
 
-    initComponents();
+  initComponents();
 
-    setLocationRelativeTo(null);
+aplicarEstilo();
+
+pack();
+setSize(1100, 800);
+setLocationRelativeTo(null);;
 
     setTitle("Chica Vanidosa - Mi perfil");
 
@@ -72,7 +82,78 @@ public PerfilClienteVista(
 
     cargarPerfil();
 }
+private void aplicarEstilo() {
 
+    // VENTANA
+    EstiloVisual.ventana(this);
+    // LOGO CORPORATIVO
+lblLogo.setText("");
+
+java.net.URL rutaLogo =
+        getClass().getResource("/imagenes/logo.png");
+
+if (rutaLogo != null) {
+
+    ImageIcon logo = new ImageIcon(rutaLogo);
+
+    Image imagenLogo = logo.getImage().getScaledInstance(
+            80, 80, Image.SCALE_SMOOTH);
+
+    lblLogo.setIcon(new ImageIcon(imagenLogo));
+}
+
+lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
+lblLogo.setVerticalAlignment(SwingConstants.CENTER);
+
+    // TITULO PRINCIPAL
+    EstiloVisual.titulo(lblTitulo);
+
+    // SUBTITULO
+    EstiloVisual.texto(lblSubtitulo);
+    lblSubtitulo.setText("Mi perfil");
+    lblSubtitulo.setFont(new Font("Segoe UI", Font.BOLD, 18));
+    lblSubtitulo.setForeground(EstiloVisual.PRINCIPAL);
+
+    // ETIQUETAS
+    EstiloVisual.texto(lblIdentificacion);
+    EstiloVisual.texto(lblNombre);
+    EstiloVisual.texto(lblApellido);
+    EstiloVisual.texto(lblTelefono);
+    EstiloVisual.texto(lblCorreo);
+    EstiloVisual.texto(lblDireccion);
+    EstiloVisual.texto(lblUsuario);
+
+    // CORREGIR TEXTOS
+    lblCorreo.setText("Correo electrónico");
+    lblIdentificacion.setText("Identificación");
+    lblTelefono.setText("Teléfono");
+    lblDireccion.setText("Dirección");
+    lblUsuario.setText("Nombre de usuario");
+
+    // CAMPOS DE TEXTO
+    EstiloVisual.campo(txtIdentificacion);
+    EstiloVisual.campo(txtNombre);
+    EstiloVisual.campo(txtApellido);
+    EstiloVisual.campo(txtTelefono);
+    EstiloVisual.campo(txtCorreo);
+    EstiloVisual.campo(txtDireccion);
+    EstiloVisual.campo(txtUsuario);
+
+    // CAMPOS NO EDITABLES
+    txtIdentificacion.setBackground(
+            EstiloVisual.SELECCION);
+
+    txtUsuario.setBackground(
+            EstiloVisual.SELECCION);
+
+    // BOTONES
+    EstiloVisual.botonPrincipal(btnGuardarCambios);
+    EstiloVisual.botonSecundario(btnCambiarContrasena);
+    EstiloVisual.botonSecundario(btnVolver);
+
+    btnVolver.setText("VOLVER AL MENÚ");
+
+}
 private void cargarPerfil() {
 
     btnGuardarCambios.setEnabled(false);
@@ -213,11 +294,14 @@ private void guardarPerfil() {
         btnGuardarCambios = new javax.swing.JButton();
         btnCambiarContrasena = new javax.swing.JButton();
         btnVolver = new javax.swing.JButton();
+        lblLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitulo.setText("CHICA VANIDOSA");
 
+        lblSubtitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblSubtitulo.setText("MI PERFIL");
 
         lblIdentificacion.setText("Identificacion");
@@ -234,6 +318,8 @@ private void guardarPerfil() {
 
         lblUsuario.setText("Nombre de Usuario");
 
+        txtUsuario.addActionListener(this::txtUsuarioActionPerformed);
+
         btnGuardarCambios.setText("GUARDAR CAMBIOS");
         btnGuardarCambios.addActionListener(this::btnGuardarCambiosActionPerformed);
 
@@ -247,57 +333,49 @@ private void guardarPerfil() {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+            .addGroup(layout.createSequentialGroup()
                 .addGap(74, 74, 74)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblIdentificacion)
-                            .addComponent(lblNombre)
-                            .addComponent(lblTelefono)
-                            .addComponent(lblCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblDireccion))
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(lblApellido)
-                            .addGap(28, 28, 28)))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(2, 2, 2)
-                        .addComponent(lblUsuario)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(txtIdentificacion)
-                    .addComponent(txtNombre)
-                    .addComponent(txtApellido)
-                    .addComponent(txtTelefono)
-                    .addComponent(txtCorreo)
-                    .addComponent(txtDireccion)
-                    .addComponent(txtUsuario, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE))
-                .addGap(49, 49, 49))
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(433, 433, 433)
-                        .addComponent(lblTitulo))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(456, 456, 456)
-                        .addComponent(lblSubtitulo)))
-                .addContainerGap(534, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(btnVolver, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnCambiarContrasena, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnGuardarCambios, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(24, 24, 24))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lblIdentificacion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblNombre, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblApellido, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblTelefono, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblCorreo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblDireccion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblUsuario, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
+                            .addComponent(lblLogo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(txtDireccion, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE)
+                            .addComponent(txtCorreo, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE)
+                            .addComponent(txtTelefono, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE)
+                            .addComponent(txtApellido, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE)
+                            .addComponent(txtNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE)
+                            .addComponent(txtIdentificacion, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(lblSubtitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 407, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(lblTitulo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 395, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(txtUsuario)))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(btnVolver, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnCambiarContrasena, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 796, Short.MAX_VALUE)
+                        .addComponent(btnGuardarCambios, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap(27, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(26, 26, 26)
-                .addComponent(lblTitulo)
-                .addGap(34, 34, 34)
-                .addComponent(lblSubtitulo)
-                .addGap(42, 42, 42)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(16, 16, 16)
+                        .addComponent(lblTitulo)
+                        .addGap(18, 18, 18)
+                        .addComponent(lblSubtitulo))
+                    .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblIdentificacion)
                     .addComponent(txtIdentificacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -325,13 +403,13 @@ private void guardarPerfil() {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblUsuario)
                     .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(58, 58, 58)
+                .addGap(18, 18, 18)
                 .addComponent(btnGuardarCambios, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(btnCambiarContrasena)
                 .addGap(18, 18, 18)
                 .addComponent(btnVolver)
-                .addContainerGap(127, Short.MAX_VALUE))
+                .addContainerGap(50, Short.MAX_VALUE))
         );
 
         pack();
@@ -368,6 +446,10 @@ ventana.setVisible(true);
 this.setVisible(false);    // TODO add your handling code here:
     }//GEN-LAST:event_btnCambiarContrasenaActionPerformed
 
+    private void txtUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsuarioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtUsuarioActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -401,6 +483,7 @@ this.setVisible(false);    // TODO add your handling code here:
     private javax.swing.JLabel lblCorreo;
     private javax.swing.JLabel lblDireccion;
     private javax.swing.JLabel lblIdentificacion;
+    private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblNombre;
     private javax.swing.JLabel lblSubtitulo;
     private javax.swing.JLabel lblTelefono;

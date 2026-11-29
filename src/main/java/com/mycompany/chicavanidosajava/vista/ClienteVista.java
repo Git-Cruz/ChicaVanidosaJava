@@ -9,7 +9,7 @@ import com.mycompany.chicavanidosajava.modelo.Cliente;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import com.mycompany.chicavanidosajava.util.EstiloVisual;
-
+import com.mycompany.chicavanidosajava.modelo.Usuario;
 /**
  *
  * @author Usuario
@@ -17,7 +17,8 @@ import com.mycompany.chicavanidosajava.util.EstiloVisual;
 public class ClienteVista extends javax.swing.JFrame {
     
 private final ClienteControlador controlador = new ClienteControlador();
-
+private Usuario usuarioActual;
+private MenuPrincipalVista menuAnterior;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ClienteVista.class.getName());
 
     /**
@@ -28,6 +29,40 @@ private final ClienteControlador controlador = new ClienteControlador();
     aplicarEstilo();
     pack();
     setLocationRelativeTo(null);
+}
+    public ClienteVista(Usuario usuario, MenuPrincipalVista menu) {
+
+    this();
+
+    this.usuarioActual = usuario;
+    this.menuAnterior = menu;
+
+    setDefaultCloseOperation(
+            javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+
+    addWindowListener(new java.awt.event.WindowAdapter() {
+
+        @Override
+        public void windowClosing(java.awt.event.WindowEvent e) {
+            volverAlMenu();
+        }
+    });
+}
+
+private void volverAlMenu() {
+
+    if (menuAnterior != null) {
+
+        menuAnterior.setVisible(true);
+
+    } else {
+
+        LoginVista login = new LoginVista();
+        login.setLocationRelativeTo(null);
+        login.setVisible(true);
+    }
+
+    dispose();
 }
     private void aplicarEstilo() {
 
@@ -452,10 +487,7 @@ try {
 
     private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
       
-MenuPrincipalVista menu = new MenuPrincipalVista();
-menu.setLocationRelativeTo(null);
-menu.setVisible(true);
-dispose();
+volverAlMenu();
   // TODO add your handling code here:
     }//GEN-LAST:event_btnVolverActionPerformed
 

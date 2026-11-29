@@ -15,7 +15,13 @@ import java.text.NumberFormat;
 import java.util.Locale;
 import com.mycompany.chicavanidosajava.controlador.VentaControlador;
 import java.sql.SQLException;
-
+import com.mycompany.chicavanidosajava.util.EstiloVisual;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Image;
+import javax.swing.ImageIcon;
+import javax.swing.SwingConstants;
+import javax.swing.BorderFactory;
 
 /**
  *
@@ -43,9 +49,12 @@ private final NumberFormat formato =
 public CarritoClienteVista() {
 
     initComponents();
+aplicarEstilo();
 
-    setLocationRelativeTo(null);
-    setTitle("Chica Vanidosa - Mi carrito");
+pack();
+setSize(1100, 720);
+setLocationRelativeTo(null);
+setTitle("Chica Vanidosa - Mi carrito");
 
     formato.setMaximumFractionDigits(0);
 
@@ -70,8 +79,93 @@ public CarritoClienteVista(Usuario usuario, Carrito carrito) {
     cargarCarrito();
 }
 
-private void cargarCarrito() {
+    private void aplicarEstilo() {
 
+    // VENTANA
+    EstiloVisual.ventana(this);
+    // LOGO CORPORATIVO
+lblLogo.setText("");
+
+java.net.URL rutaLogo =
+        getClass().getResource("/imagenes/logo.png");
+
+if (rutaLogo != null) {
+
+    ImageIcon logo = new ImageIcon(rutaLogo);
+
+    Image imagenLogo = logo.getImage().getScaledInstance(
+            80, 80, Image.SCALE_SMOOTH);
+
+    lblLogo.setIcon(new ImageIcon(imagenLogo));
+}
+
+lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
+lblLogo.setVerticalAlignment(SwingConstants.CENTER);
+
+    // TITULO Y SUBTITULO
+    EstiloVisual.titulo(lblTitulo);
+
+    EstiloVisual.texto(lblSubtitulo);
+    lblSubtitulo.setText("Mi carrito de compras");
+    lblSubtitulo.setFont(new Font("Segoe UI", Font.BOLD, 18));
+    lblSubtitulo.setForeground(EstiloVisual.PRINCIPAL);
+
+    // CANTIDAD
+    EstiloVisual.texto(lblCantidad);
+    spnCantidad.setFont(EstiloVisual.FUENTE_NORMAL);
+    spnCantidad.setBackground(Color.WHITE);
+
+    // TABLA DE PRODUCTOS
+    EstiloVisual.tabla(tblCarrito);
+    tblCarrito.getTableHeader().setDefaultRenderer(
+    new javax.swing.table.DefaultTableCellRenderer() {
+
+        @Override
+        public java.awt.Component getTableCellRendererComponent(
+                javax.swing.JTable table, Object value,
+                boolean isSelected, boolean hasFocus,
+                int row, int column) {
+
+            super.getTableCellRendererComponent(
+                    table, value, isSelected,
+                    hasFocus, row, column);
+
+            setBackground(EstiloVisual.PRINCIPAL);
+            setForeground(EstiloVisual.BLANCO);
+            setFont(EstiloVisual.FUENTE_BOTON);
+            setHorizontalAlignment(SwingConstants.CENTER);
+            setOpaque(true);
+
+            return this;
+        }
+    });
+
+    jScrollPane1.setBorder(
+            BorderFactory.createLineBorder(EstiloVisual.BORDE));
+
+    jScrollPane1.getViewport().setBackground(Color.WHITE);
+
+    // BOTONES
+    EstiloVisual.botonPrincipal(btnActualizarCantidad);
+    EstiloVisual.botonPrincipal(btnConfirmarCompra);
+    EstiloVisual.botonSecundario(btnVolver);
+
+    EstiloVisual.botonPrincipal(btnEliminar);
+    btnEliminar.setBackground(new Color(181, 69, 85));
+
+    EstiloVisual.botonPrincipal(btnVaciar);
+    btnVaciar.setBackground(new Color(181, 69, 85));
+
+    // TOTAL DE LA COMPRA
+    lblTextoTotal.setFont(new Font("Segoe UI", Font.BOLD, 18));
+    lblTextoTotal.setForeground(EstiloVisual.OSCURO);
+
+    lblTotal.setFont(new Font("Segoe UI", Font.BOLD, 32));
+    lblTotal.setForeground(EstiloVisual.PRINCIPAL);
+    lblTotal.setHorizontalAlignment(SwingConstants.RIGHT);
+
+}
+private void cargarCarrito() {
     DefaultTableModel modelo = new DefaultTableModel(
             new String[]{
                 "Referencia",
@@ -141,11 +235,14 @@ btnConfirmarCompra.setEnabled(
         btnVolver = new javax.swing.JButton();
         btnConfirmarCompra = new javax.swing.JButton();
         btnVaciar = new javax.swing.JButton();
+        lblLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitulo.setText("CHICA VANIDOSA");
 
+        lblSubtitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblSubtitulo.setText("MI CARRITO DE COMPRAS");
 
         tblCarrito.setModel(new javax.swing.table.DefaultTableModel(
@@ -186,6 +283,7 @@ btnConfirmarCompra.setEnabled(
 
         lblTextoTotal.setText("TOTAL DE LA COMPRA");
 
+        lblTotal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTotal.setText("$0");
 
         btnVolver.setText("VOLVER");
@@ -202,53 +300,57 @@ btnConfirmarCompra.setEnabled(
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addGap(23, 23, 23)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1002, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(lblCantidad)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(spnCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(24, 24, 24)
-                        .addComponent(btnActualizarCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 411, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 411, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblSubtitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 676, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 660, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(0, 21, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 321, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(32, 32, 32)
-                        .addComponent(btnVaciar, javax.swing.GroupLayout.PREFERRED_SIZE, 321, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(lblTextoTotal))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lblTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(40, 40, 40))
-                    .addGroup(layout.createSequentialGroup()
+                        .addGap(26, 26, 26)
+                        .addComponent(lblCantidad)
                         .addGap(18, 18, 18)
-                        .addComponent(btnConfirmarCompra, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(49, Short.MAX_VALUE))))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(444, 444, 444)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(spnCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnActualizarCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(23, 23, 23)
-                        .addComponent(lblTitulo))
-                    .addComponent(lblSubtitulo))
-                .addGap(0, 0, Short.MAX_VALUE))
+                        .addGap(27, 27, 27)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnVaciar, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblTextoTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 380, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(39, 39, 39)
+                                .addComponent(lblTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(btnConfirmarCompra, javax.swing.GroupLayout.PREFERRED_SIZE, 352, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addComponent(lblTitulo)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(56, 56, 56)
+                        .addComponent(lblTitulo)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblSubtitulo))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(25, 25, 25)
+                        .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
-                .addComponent(lblSubtitulo)
-                .addGap(29, 29, 29)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(29, 29, 29)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -256,16 +358,16 @@ btnConfirmarCompra.setEnabled(
                     .addComponent(spnCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnActualizarCantidad)
                     .addComponent(btnEliminar))
-                .addGap(65, 65, 65)
+                .addGap(39, 39, 39)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblTextoTotal)
                     .addComponent(lblTotal))
-                .addGap(18, 18, 18)
+                .addGap(32, 32, 32)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnVolver)
                     .addComponent(btnConfirmarCompra)
-                    .addComponent(btnVaciar))
-                .addContainerGap(17, Short.MAX_VALUE))
+                    .addComponent(btnVaciar)
+                    .addComponent(btnVolver))
+                .addContainerGap(18, Short.MAX_VALUE))
         );
 
         pack();
@@ -501,6 +603,7 @@ JOptionPane.showMessageDialog(
     private javax.swing.JButton btnVolver;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblCantidad;
+    private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblSubtitulo;
     private javax.swing.JLabel lblTextoTotal;
     private javax.swing.JLabel lblTitulo;

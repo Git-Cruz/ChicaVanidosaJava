@@ -163,10 +163,23 @@ private void aplicarEstilo() {
 
     private void btnProductosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProductosActionPerformed
        
-ProductoVista ventana = new ProductoVista();
-ventana.setLocationRelativeTo(null);
-ventana.setVisible(true);
-dispose();
+if (usuarioActual == null
+            || !usuarioActual.isActivo()
+            || !"ADMIN".equals(usuarioActual.getRol())) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Debe iniciar sesión como administrador");
+
+        return;
+    }
+
+    ProductoVista ventana =
+            new ProductoVista(usuarioActual, this);
+
+    ventana.setLocationRelativeTo(null);
+    ventana.setVisible(true);
+
+    this.setVisible(false);
  // TODO add your handling code here:
     }//GEN-LAST:event_btnProductosActionPerformed
 
@@ -181,10 +194,23 @@ dispose();
 
     private void btnClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesActionPerformed
     
-ClienteVista ventana = new ClienteVista();
-ventana.setLocationRelativeTo(null);
-ventana.setVisible(true);
-dispose();
+ if (usuarioActual == null
+            || !usuarioActual.isActivo()
+            || !"ADMIN".equals(usuarioActual.getRol())) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Debe iniciar sesión como administrador");
+
+        return;
+    }
+
+    ClienteVista ventana =
+            new ClienteVista(usuarioActual, this);
+
+    ventana.setLocationRelativeTo(null);
+    ventana.setVisible(true);
+
+    this.setVisible(false);
     // TODO add your handling code here:
     }//GEN-LAST:event_btnClientesActionPerformed
 

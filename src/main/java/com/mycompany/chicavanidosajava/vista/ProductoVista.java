@@ -5,6 +5,7 @@
 package com.mycompany.chicavanidosajava.vista;
 import com.mycompany.chicavanidosajava.controlador.ProductoControlador;
 import com.mycompany.chicavanidosajava.util.EstiloVisual;
+import com.mycompany.chicavanidosajava.modelo.Usuario;
 /**
  *
  * @author Usuario
@@ -12,6 +13,8 @@ import com.mycompany.chicavanidosajava.util.EstiloVisual;
 public class ProductoVista extends javax.swing.JFrame {
     
     private final ProductoControlador controlador = new ProductoControlador();
+    private Usuario usuarioActual;
+private MenuPrincipalVista menuAnterior;
     
     private byte[] imagenSeleccionada;
     private String referenciaImagen;
@@ -32,6 +35,40 @@ public class ProductoVista extends javax.swing.JFrame {
     pack();
     setSize(1320, 800);
     setLocationRelativeTo(null);
+}
+    public ProductoVista(Usuario usuario, MenuPrincipalVista menu) {
+
+    this();
+
+    this.usuarioActual = usuario;
+    this.menuAnterior = menu;
+
+    setDefaultCloseOperation(
+            javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+
+    addWindowListener(new java.awt.event.WindowAdapter() {
+
+        @Override
+        public void windowClosing(java.awt.event.WindowEvent e) {
+            volverAlMenu();
+        }
+    });
+}
+
+private void volverAlMenu() {
+
+    if (menuAnterior != null) {
+
+        menuAnterior.setVisible(true);
+
+    } else {
+
+        LoginVista login = new LoginVista();
+        login.setLocationRelativeTo(null);
+        login.setVisible(true);
+    }
+
+    dispose();
 }
 private void aplicarEstilo() {
 
@@ -618,12 +655,10 @@ btnListar.doClick();
     }//GEN-LAST:event_btnEliminarActionPerformed
 
     private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
-     
-  
-MenuPrincipalVista menu = new MenuPrincipalVista();
-menu.setLocationRelativeTo(null);
-menu.setVisible(true);
-dispose();
+
+
+    volverAlMenu();
+
 // TODO add your handling code here:
     }//GEN-LAST:event_btnVolverActionPerformed
 

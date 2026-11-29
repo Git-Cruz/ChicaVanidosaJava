@@ -9,7 +9,13 @@ import com.mycompany.chicavanidosajava.controlador.UsuarioControlador;
 import javax.swing.JOptionPane;
 import java.sql.SQLException;
 import java.util.Arrays;
-
+import com.mycompany.chicavanidosajava.util.EstiloVisual;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Image;
+import javax.swing.ImageIcon;
+import javax.swing.SwingConstants;
+import javax.swing.BorderFactory;
 /**
  *
  * @author Usuario
@@ -32,9 +38,13 @@ private char caracterOculto;
      */
    public CambiarContrasenaVista() {
 
-    initComponents();
+   initComponents();
 
-    setLocationRelativeTo(null);
+aplicarEstilo();
+
+pack();
+setSize(700, 650);
+setLocationRelativeTo(null);
 
     setTitle("Chica Vanidosa - Cambiar contraseña");
 
@@ -82,7 +92,62 @@ public CambiarContrasenaVista(
             controlador.esCliente(usuarioActual));
 
     }
+private void aplicarEstilo() {
 
+    // VENTANA
+    EstiloVisual.ventana(this);
+    // LOGO CORPORATIVO
+lblLogo.setText("");
+
+java.net.URL rutaLogo =
+        getClass().getResource("/imagenes/logo.png");
+
+if (rutaLogo != null) {
+
+    ImageIcon logo = new ImageIcon(rutaLogo);
+
+    Image imagenLogo = logo.getImage().getScaledInstance(
+            80, 80, Image.SCALE_SMOOTH);
+
+    lblLogo.setIcon(new ImageIcon(imagenLogo));
+}
+
+lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
+lblLogo.setVerticalAlignment(SwingConstants.CENTER);
+
+    // TITULO PRINCIPAL
+    lblTitulo.setText("CHICA VANIDOSA");
+    EstiloVisual.titulo(lblTitulo);
+
+    // SUBTITULO
+    EstiloVisual.texto(lblSubtitulo);
+    lblSubtitulo.setText("Cambiar contraseña");
+    lblSubtitulo.setFont(new Font("Segoe UI", Font.BOLD, 18));
+    lblSubtitulo.setForeground(EstiloVisual.PRINCIPAL);
+
+    // ETIQUETAS
+    EstiloVisual.texto(lblContrasenaActual);
+    EstiloVisual.texto(lblNuevaContrasena);
+    EstiloVisual.texto(lblConfirmarContrasena);
+
+    // CAMPOS DE CONTRASEÑA
+    EstiloVisual.campo(txtContrasenaActual);
+    EstiloVisual.campo(txtNuevaContrasena);
+    EstiloVisual.campo(txtConfirmarContrasena);
+
+    // MOSTRAR CONTRASEÑAS
+    chkMostrarContrasenas.setText("Mostrar contraseñas");
+    chkMostrarContrasenas.setFont(EstiloVisual.FUENTE_NORMAL);
+    chkMostrarContrasenas.setForeground(EstiloVisual.TEXTO);
+    chkMostrarContrasenas.setBackground(EstiloVisual.FONDO);
+    chkMostrarContrasenas.setOpaque(false);
+    chkMostrarContrasenas.setFocusPainted(false);
+
+    // BOTONES
+    EstiloVisual.botonPrincipal(btnGuardar);
+    EstiloVisual.botonSecundario(btnCancelar);
+
+}
 private void guardarContrasena() {
 
     char[] actual =
@@ -179,11 +244,14 @@ private void volverPerfil() {
         chkMostrarContrasenas = new javax.swing.JCheckBox();
         btnGuardar = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
+        lblLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitulo.setText("CHICHA VANIDOSA");
 
+        lblSubtitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblSubtitulo.setText("CAMBIAR CONTRASEÑA");
 
         lblContrasenaActual.setText("Contraseña actual");
@@ -201,6 +269,8 @@ private void volverPerfil() {
         btnCancelar.setText("CANCELAR");
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
+        lblLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -208,56 +278,54 @@ private void volverPerfil() {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(264, 264, 264)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(13, 13, 13)
-                                .addComponent(lblTitulo))
-                            .addComponent(lblSubtitulo)))
+                        .addGap(111, 111, 111)
+                        .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(26, 26, 26)
+                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(34, 34, 34)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(chkMostrarContrasenas)
+                            .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 622, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(lblContrasenaActual)
-                                .addComponent(lblNuevaContrasena)
+                                .addComponent(chkMostrarContrasenas)
                                 .addComponent(txtNuevaContrasena)
                                 .addComponent(txtContrasenaActual)
-                                .addComponent(lblConfirmarContrasena)
-                                .addComponent(txtConfirmarContrasena, javax.swing.GroupLayout.DEFAULT_SIZE, 622, Short.MAX_VALUE))))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(122, 122, 122)
-                        .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(txtConfirmarContrasena, javax.swing.GroupLayout.DEFAULT_SIZE, 622, Short.MAX_VALUE)
+                                .addComponent(lblSubtitulo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(lblTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(lblConfirmarContrasena, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(lblNuevaContrasena, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(lblContrasenaActual, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                 .addContainerGap(27, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(24, 24, 24)
-                .addComponent(lblTitulo)
-                .addGap(34, 34, 34)
-                .addComponent(lblSubtitulo)
-                .addGap(43, 43, 43)
-                .addComponent(lblContrasenaActual)
+                .addContainerGap()
+                .addComponent(lblLogo, javax.swing.GroupLayout.DEFAULT_SIZE, 71, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblTitulo)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblSubtitulo)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblContrasenaActual)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(txtContrasenaActual, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(lblNuevaContrasena)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(txtNuevaContrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(18, 18, 18)
                 .addComponent(lblConfirmarContrasena)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(txtConfirmarContrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(18, 18, 18)
                 .addComponent(chkMostrarContrasenas)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnGuardar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(28, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(26, 26, 26))
         );
 
         pack();
@@ -314,6 +382,7 @@ txtConfirmarContrasena.setEchoChar(caracter);   // TODO add your handling code h
     private javax.swing.JCheckBox chkMostrarContrasenas;
     private javax.swing.JLabel lblConfirmarContrasena;
     private javax.swing.JLabel lblContrasenaActual;
+    private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblNuevaContrasena;
     private javax.swing.JLabel lblSubtitulo;
     private javax.swing.JLabel lblTitulo;
